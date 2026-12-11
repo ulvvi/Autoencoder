@@ -307,13 +307,6 @@ if img_raw is not None:
                 st.image(res["img_ae"], caption=f"Reconstruída ({res['W']}×{res['H']})", width="stretch")
                 st.metric("MSE / PSNR", f"{res['mse_ae']:.6f} | {res['psnr_ae']:.2f} dB")
                 st.caption(f"Norma de Frobenius do erro: {res['frob_ae']:.2f}")
-                st.download_button(
-                    "Baixar Reconstruída (PNG)",
-                    data=array_to_png_bytes(res["img_ae"]),
-                    file_name=f"decoder_k{res['k_eff']}.png",
-                    mime="image/png",
-                )
-
             st.subheader("Evolução durante o Treino")
             st.line_chart(res["losses"])
 
