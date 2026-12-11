@@ -318,10 +318,6 @@ if img_raw is not None:
             st.line_chart(res["losses"])
 
         with tab2:
-            st.write(
-                f"Cada um dos **{res['k_eff']} canais** de $z$ é um mapa comprimido "
-                f"de tamanho **{res['z_spatial_w']}×{res['z_spatial_h']}** (ordenados da maior variância para a menor):"
-            )
             num_mostrar = min(res["k_eff"], 16)
             cols = st.columns(4)
             for idx in range(num_mostrar):
